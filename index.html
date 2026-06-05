@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket Simulator Rupiah: Kasir Cerdas CBP</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========================= -->
+    <!-- LOGIN / REGISTER -->
+    <!-- ========================= -->
+    <section id="authScreen" class="screen">
+
+        <div class="auth-card">
+
+            <h1>🏪 Kasir Cerdas CBP</h1>
+            <p>Supermarket Simulator Rupiah</p>
+
+            <div class="tabs">
+
+                <button id="loginTab" class="active">
+                    Login
+                </button>
+
+                <button id="registerTab">
+                    Daftar
+                </button>
+
+            </div>
+
+            <!-- LOGIN -->
+
+            <div id="loginForm">
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Nama Pemain"
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Sandi"
+                >
+
+                <button id="loginBtn">
+                    Masuk
+                </button>
+
+            </div>
+
+            <!-- REGISTER -->
+
+            <div id="registerForm" style="display:none;">
+
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Nama Pemain"
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Buat Sandi"
+                >
+
+                <button id="registerBtn">
+                    Buat Akun
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- MENU UTAMA -->
+    <!-- ========================= -->
+    <section id="mainMenu" class="screen hidden">
+
+        <div class="menu-card">
+
+            <h1>🏪 Kasir Cerdas CBP</h1>
+
+            <div class="player-info">
+
+                <p>Nama: <span id="playerName"></span></p>
+                <p>Koin: <span id="playerCoins">0</span></p>
+                <p>Hari: <span id="currentDay">1</span></p>
+
+            </div>
+
+            <button id="playBtn">
+                ▶ Mulai Kerja
+            </button>
+
+            <button id="upgradeBtn">
+                ⬆ Upgrade Toko
+            </button>
+
+            <button id="leaderboardBtn">
+                🏆 Leaderboard
+            </button>
+
+            <button id="logoutBtn">
+                🚪 Keluar
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- GAME SCREEN -->
+    <!-- ========================= -->
+    <section id="gameScreen" class="screen hidden">
+
+        <!-- HEADER -->
+
+        <header class="top-bar">
+
+            <div>
+                💰 Koin:
+                <span id="coinDisplay">0</span>
+            </div>
+
+            <div>
+                ⭐ Skor:
+                <span id="scoreDisplay">0</span>
+            </div>
+
+            <div>
+                📅 Hari:
+                <span id="dayDisplay">1</span>
+            </div>
+
+            <div>
+                ❌ Kesalahan:
+                <span id="mistakeDisplay">0</span>/15
+            </div>
+
+        </header>
+
+        <!-- CUSTOMER -->
+
+        <section class="customer-section">
+
+            <div class="customer-card">
+
+                <h2 id="customerName">
+                    Nama Pelanggan
+                </h2>
+
+                <p id="customerPatience">
+                    Kesabaran: Sangat Sabar
+                </p>
+
+                <p id="customerDialog">
+                    Dialog pelanggan muncul di sini.
+                </p>
+
+            </div>
+
+            <div class="timer-box">
+
+                ⏳
+                <span id="timerDisplay">
+                    80
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- BARANG -->
+
+        <section class="shopping-section">
+
+            <h3>🛒 Daftar Belanja</h3>
+
+            <div id="shoppingList">
+
+                <!-- Barang otomatis -->
+
+            </div>
+
+            <div class="total-box">
+
+                Total:
+                <span id="totalPrice">
+                    Rp0
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- UANG -->
+
+        <section class="money-section">
+
+            <h3>💵 Uang Pembayaran</h3>
+
+            <div id="moneyGrid">
+
+                <!--
+                Uang akan tampil
+                3 kolom per baris
+                -->
+
+            </div>
+
+        </section>
+
+        <!-- INSPEKSI -->
+
+        <section class="inspection-section">
+
+            <h3>🔍 Pemeriksaan 3D</h3>
+
+            <div class="inspection-buttons">
+
+                <button id="lihatBtn">
+                    👀 Dilihat
+                </button>
+
+                <button id="rabaBtn">
+                    ✋ Diraba
+                </button>
+
+                <button id="terawangBtn">
+                    💡 Diterawang
+                </button>
+
+            </div>
+
+            <div id="inspectionResult">
+
+                Pilih uang lalu lakukan pemeriksaan.
+
+            </div>
+
+        </section>
+
+        <!-- PILIH UANG PALSU -->
+
+        <section class="fake-money-section">
+
+            <h3>🚨 Identifikasi Uang Palsu</h3>
+
+            <p>
+
+                Jika ada uang palsu,
+                pilih nomor uang yang dicurigai.
+
+            </p>
+
+            <div id="suspectList">
+
+                <!-- checkbox uang -->
+
+            </div>
+
+        </section>
+
+        <!-- AKSI -->
+
+        <section class="action-section">
+
+            <button id="acceptBtn">
+
+                ✅ Terima Uang
+
+            </button>
+
+            <button id="rejectBtn">
+
+                ❌ Tolak Uang
+
+            </button>
+
+        </section>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- POPUP EDUKASI -->
+    <!-- ========================= -->
+    <div id="educationModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>📚 Edukasi CBP</h2>
+
+            <p id="educationText">
+
+                Fakta edukasi muncul di sini.
+
+            </p>
+
+            <button id="closeEducation">
+
+                Lanjut
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TOKO TUTUP -->
+    <!-- ========================= -->
+    <div id="dayReportModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>🏪 Toko Tutup</h2>
+
+            <p>
+                Hari selesai.
+            </p>
+
+            <div id="dayReport">
+
+            </div>
+
+            <button id="nextDayBtn">
+
+                Hari Berikutnya
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- GAME OVER -->
+    <!-- ========================= -->
+    <div id="gameOverModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>🚨 ANDA DIPECAT</h2>
+
+            <p>
+
+                Terlalu banyak menerima
+                uang palsu atau membuat
+                pelanggan kesal.
+
+            </p>
+
+            <div id="gameOverStats">
+
+            </div>
+
+            <button id="restartBtn">
+
+                Mulai Lagi Dari Hari 1
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- UPGRADE SHOP -->
+    <!-- ========================= -->
+    <div id="upgradeModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>⬆ Upgrade Toko</h2>
+
+            <div id="upgradeList">
+
+                <!-- upgrade -->
+
+            </div>
+
+            <button id="closeUpgrade">
+
+                Tutup
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- LEADERBOARD -->
+    <!-- ========================= -->
+    <div id="leaderboardModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>🏆 Leaderboard</h2>
+
+            <div id="leaderboardList">
+
+            </div>
+
+            <button id="closeLeaderboard">
+
+                Tutup
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
