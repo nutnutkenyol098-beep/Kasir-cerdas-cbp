@@ -1,0 +1,1014 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    
+    <!-- AUDIO -->
+
+<audio id="bgm" loop>
+    <source src="audio/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="clickSound">
+    <source src="audio/click.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="correctSound">
+    <source src="audio/correct.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wrongSound">
+    <source src="audio/wrong.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="angrySound">
+    <source src="audio/customer-angry.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="dayCompleteSound">
+    <source src="audio/day-complete.mp3" type="audio/mpeg">
+</audio>
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+    background:#f4f4f4;
+    color:#222;
+    min-height:100vh;
+}
+
+.hidden{
+    display:none !important;
+}
+
+/* ===================================
+   SCREEN
+=================================== */
+
+.screen{
+    min-height:100vh;
+    padding:20px;
+}
+
+/* ===================================
+   LOGIN & MENU
+=================================== */
+
+.auth-card,
+.menu-card{
+    max-width:500px;
+    margin:auto;
+    margin-top:50px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+}
+
+.auth-card h1,
+.menu-card h1{
+    text-align:center;
+    color:#c8102e;
+    margin-bottom:10px;
+}
+
+.auth-card p{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    flex:1;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:12px;
+
+    border:2px solid #ddd;
+    border-radius:10px;
+
+    font-size:16px;
+}
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+button{
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:12px 16px;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+#playBtn{
+    background:#c8102e;
+    color:white;
+    width:100%;
+    margin-bottom:10px;
+}
+
+#upgradeBtn{
+    background:#d4af37;
+    color:white;
+    width:100%;
+    margin-bottom:10px;
+}
+
+#leaderboardBtn{
+    background:#0077ff;
+    color:white;
+    width:100%;
+    margin-bottom:10px;
+}
+
+#logoutBtn{
+    background:#444;
+    color:white;
+    width:100%;
+}
+
+/* ===================================
+   TOP BAR
+=================================== */
+
+.top-bar{
+
+    background:#c8102e;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:10px;
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+.top-bar div{
+    font-weight:bold;
+}
+
+/* ===================================
+   CUSTOMER
+=================================== */
+
+.customer-section{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 140px;
+
+    gap:15px;
+
+    margin-bottom:20px;
+}
+
+.customer-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+.customer-card h2{
+    color:#c8102e;
+    margin-bottom:10px;
+}
+
+#customerDialog{
+
+    margin-top:15px;
+
+    background:#fff8dd;
+
+    border-left:
+    6px solid #d4af37;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-style:italic;
+}
+
+/* ===================================
+   TIMER
+=================================== */
+
+.timer-box{
+
+    background:#111;
+
+    color:white;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    font-size:30px;
+
+    font-weight:bold;
+}
+
+#timerDisplay{
+    font-size:42px;
+    color:#ff4d4d;
+}
+
+/* ===================================
+   SHOPPING
+=================================== */
+
+.shopping-section{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+.shopping-section h3{
+    margin-bottom:15px;
+}
+
+#shoppingList{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+}
+
+.total-box{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    background:#e9fff0;
+
+    border-radius:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+}
+
+/* ===================================
+   MONEY SECTION
+=================================== */
+
+.money-section{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+.money-section h3{
+    margin-bottom:15px;
+}
+
+/* ===================================
+   GRID 3 KOLOM
+=================================== */
+
+#moneyGrid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:12px;
+}
+
+/* ===================================
+   KARTU UANG
+=================================== */
+
+.money-card{
+
+    min-height:120px;
+
+    border-radius:15px;
+
+    padding:12px;
+
+    color:white;
+
+    font-weight:bold;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.money-card:hover{
+    transform:scale(1.03);
+}
+
+.money-card.selected{
+
+    outline:5px solid gold;
+
+    transform:scale(1.05);
+}
+
+/* ===================================
+   WARNA PECAHAN
+=================================== */
+
+.rp1000{
+    background:#888;
+}
+
+.rp2000{
+    background:#9b59b6;
+}
+
+.rp5000{
+    background:#7f8c8d;
+}
+
+.rp10000{
+    background:#8e44ad;
+}
+
+.rp20000{
+    background:#2ecc71;
+}
+
+.rp50000{
+    background:#3498db;
+}
+
+.rp100000{
+    background:#e67e22;
+}
+
+/* ===================================
+   NOMOR UANG
+=================================== */
+
+.money-number{
+
+    font-size:22px;
+
+    background:
+    rgba(255,255,255,.25);
+
+    width:45px;
+
+    text-align:center;
+
+    border-radius:8px;
+}
+
+.money-value{
+    font-size:22px;
+}
+
+/* ===================================
+   INSPEKSI
+=================================== */
+
+.inspection-section{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+.inspection-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:15px;
+
+    margin-bottom:15px;
+}
+
+#lihatBtn{
+    background:#0077ff;
+    color:white;
+}
+
+#rabaBtn{
+    background:#2ecc71;
+    color:white;
+}
+
+#terawangBtn{
+    background:#d4af37;
+    color:white;
+}
+
+#inspectionResult{
+
+    background:#f5f5f5;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    min-height:100px;
+
+    line-height:1.6;
+}
+
+/* ===================================
+   SUSPECT LIST
+=================================== */
+
+.fake-money-section{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+#suspectList{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:10px;
+
+    margin-top:15px;
+}
+
+/* ===================================
+   ACTION BUTTONS
+=================================== */
+
+.action-section{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:15px;
+
+    margin-bottom:20px;
+}
+
+#acceptBtn{
+
+    background:#2ecc71;
+
+    color:white;
+
+    font-size:18px;
+
+    padding:18px;
+}
+
+#rejectBtn{
+
+    background:#e74c3c;
+
+    color:white;
+
+    font-size:18px;
+
+    padding:18px;
+}
+
+/* ===================================
+   MODAL
+=================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.7);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:999;
+}
+
+.modal-content{
+
+    background:white;
+
+    width:100%;
+
+    max-width:700px;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    max-height:90vh;
+
+    overflow:auto;
+}
+
+/* ===================================
+   RESPONSIVE MOBILE
+=================================== */
+
+@media(max-width:768px){
+
+    .top-bar{
+
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .customer-section{
+
+        grid-template-columns:
+        1fr;
+    }
+
+    .timer-box{
+
+        min-height:120px;
+    }
+
+    #moneyGrid{
+
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+    .money-card{
+
+        min-height:100px;
+    }
+
+    .money-value{
+
+        font-size:18px;
+    }
+
+    .inspection-buttons{
+
+        flex-direction:column;
+    }
+
+    .action-section{
+
+        grid-template-columns:1fr;
+    }
+}
+.shopping-row{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr auto auto;
+
+    gap:10px;
+
+    padding:10px;
+
+    border-bottom:
+    1px solid #eee;
+
+    align-items:center;
+
+}
+
+.item-name{
+
+    font-weight:600;
+
+}
+
+.item-qty{
+
+    color:#666;
+
+}
+
+.item-price{
+
+    font-weight:bold;
+
+    color:#c8102e;
+
+}
+/* ==========================================
+   SUSPECT ITEM
+========================================== */
+
+.suspect-item{
+
+    background:white;
+
+    border:2px solid #ddd;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.suspect-item:hover{
+
+    border-color:#c8102e;
+
+}
+
+.suspect-item input{
+
+    width:auto;
+
+    margin:0;
+
+}
+/* ==========================================
+   BAGIAN 7 CSS
+========================================== */
+
+#inspectionResult{
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+#inspectionResult strong{
+
+    color:#c8102e;
+
+    font-size:18px;
+
+}
+/* ==========================================
+   BAGIAN 9 CSS
+========================================== */
+
+.upgrade-card{
+
+    background:white;
+
+    border:2px solid #ddd;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+}
+
+.upgrade-card h3{
+
+    color:#c8102e;
+
+    margin-bottom:10px;
+
+}
+
+.upgrade-card button{
+
+    margin-top:10px;
+
+    width:100%;
+
+}
+
+.leaderboard-card{
+
+    background:#fafafa;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+}
+
+.leaderboard-card h3{
+
+    color:#c8102e;
+
+    margin-bottom:8px;
+
+}
+/* ==========================================
+   BAGIAN 10 CSS
+========================================== */
+
+#eventDisplay{
+
+    background:#fff8e1;
+
+    border:2px solid gold;
+
+    border-radius:12px;
+
+    padding:10px;
+
+    margin-top:10px;
+
+}
+
+#weatherDisplay{
+
+    font-weight:bold;
+
+    margin-top:10px;
+
+}
+
+#reputationDisplay{
+
+    color:#2e7d32;
+
+    font-weight:bold;
+
+}
+
+.customer-type{
+
+    background:#f3f3f3;
+
+    padding:6px 10px;
+
+    border-radius:10px;
+
+    display:inline-block;
+
+}
+
+.customer-mood{
+
+    background:#fff0f0;
+
+    padding:6px 10px;
+
+    border-radius:10px;
+
+    display:inline-block;
+
+}
+/* ==========================================
+   BAGIAN 11 CSS
+========================================== */
+
+#missionBox{
+
+    background:#fff8e1;
+
+    border:2px solid gold;
+
+    padding:12px;
+
+    border-radius:12px;
+
+}
+
+#newsTitle{
+
+    color:#c8102e;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+#bossMessage{
+
+    background:#f5f5f5;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    margin-top:10px;
+
+}
+
+#auditResult{
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+/* ==========================================
+   BAGIAN 12 CSS
+========================================== */
+
+#vipBadge{
+
+    background:gold;
+
+    color:black;
+
+    font-weight:bold;
+
+    padding:6px 10px;
+
+    border-radius:10px;
+
+}
+
+.pedia-card{
+
+    background:white;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+}
+
+#seasonDisplay{
+
+    background:#fff8e1;
+
+    border:2px solid orange;
+
+    border-radius:12px;
+
+    padding:10px;
+
+}
+/* ==========================================
+   BAGIAN 13 CSS
+========================================== */
+
+#shiftDisplay{
+
+    background:#eef5ff;
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+
+.dashboard-card{
+
+    background:white;
+
+    border:2px solid #ddd;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    margin-bottom:12px;
+
+}
+
+.vip-customer{
+
+    border:3px solid gold;
+
+    box-shadow:0 0 10px rgba(255,215,0,.5);
+
+}
+
+.fraud-warning{
+
+    color:red;
+
+    font-weight:bold;
+
+    animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:.4;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}
